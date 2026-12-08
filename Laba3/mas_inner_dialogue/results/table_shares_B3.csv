@@ -1,0 +1,13 @@
+profile,variant,share_critic,share_guardian,share_explorer,share_rationalizer,share_memory
+baseline,auction,0.18,0.213,0.161,0.431,0.014
+baseline,cnp,0.182,0.211,0.159,0.433,0.014
+baseline,dispatch,0.182,0.212,0.16,0.432,0.014
+ruminative,auction,0.388,0.147,0.102,0.356,0.006
+ruminative,cnp,0.417,0.129,0.089,0.361,0.005
+ruminative,dispatch,0.417,0.131,0.089,0.359,0.005
+unstable,auction,0.177,0.223,0.153,0.432,0.015
+unstable,cnp,0.178,0.221,0.153,0.431,0.017
+unstable,dispatch,0.178,0.222,0.153,0.43,0.017
+weak_context,auction,0.173,0.191,0.139,0.419,0.079
+weak_context,cnp,0.175,0.189,0.137,0.419,0.08
+weak_context,dispatch,0.175,0.19,0.138,0.419,0.078

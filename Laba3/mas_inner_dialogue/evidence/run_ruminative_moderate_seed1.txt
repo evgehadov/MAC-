@@ -1,0 +1,70 @@
+t= 0 #1   env          SITUATION              opt=-  str=0.90 rep=0 
+t= 1 #2   critic       OBJECT                 opt=A  str=0.89 rep=0 (признано)
+t= 1 #3   critic       REQUEST_CHECK          opt=A  str=0.89 rep=0 
+t= 1 #4   critic       OBJECT                 opt=B  str=0.39 rep=0 (признано)
+t= 2 #5   guardian     PROPOSE                opt=B  str=0.66 rep=0 (признано)
+t= 2 #8   env          INFO                   opt=A  str=0.90 rep=0 
+t= 2 #9   rationalizer REQUEST_JUSTIFICATION  opt=B  str=0.00 rep=0 
+t= 3 #10  critic       JUSTIFY                opt=B  str=0.50 rep=0 
+t= 3 #11  critic       OBJECT                 opt=A  str=0.91 rep=1 (признано)
+t= 3 #13  ego          ACKNOWLEDGE            opt=A  str=0.00 rep=0 
+t= 4 #15  explorer     REQUEST_INFO           opt=A  str=0.00 rep=0 
+t= 4 #17  rationalizer ASSESS                 opt=B  str=0.00 rep=0 
+t= 4 #18  ego          ACKNOWLEDGE            opt=B  str=0.00 rep=0 
+t= 5 #19  env          INFO                   opt=A  str=0.90 rep=0 
+t= 5 #20  critic       OBJECT                 opt=A  str=0.79 rep=2 (признано)
+t= 5 #21  rationalizer REQUEST_JUSTIFICATION  opt=A  str=0.00 rep=0 
+t= 5 #22  ego          ACKNOWLEDGE            opt=A  str=0.00 rep=1 
+t= 6 #23  critic       JUSTIFY                opt=A  str=0.50 rep=0 
+t= 6 #24  critic       OBJECT                 opt=B  str=0.39 rep=1 (признано)
+t= 6 #25  rationalizer REQUEST_JUSTIFICATION  opt=A  str=0.00 rep=1 
+t= 7 #26  critic       JUSTIFY                opt=A  str=0.50 rep=1 
+t= 7 #27  critic       OBJECT                 opt=A  str=0.79 rep=3 (признано)
+t= 7 #32  ego          ACKNOWLEDGE            opt=A  str=0.00 rep=2 
+t= 8 #33  critic       OBJECT                 opt=B  str=0.39 rep=2 (признано)
+t= 8 #35  rationalizer ASSESS                 opt=A  str=0.00 rep=0 
+t= 8 #36  ego          ACKNOWLEDGE            opt=B  str=0.00 rep=1 
+t= 9 #37  critic       OBJECT                 opt=A  str=0.79 rep=4 (признано)
+t= 9 #39  rationalizer ASSESS                 opt=B  str=0.00 rep=1 
+t= 9 #40  ego          ACKNOWLEDGE            opt=A  str=0.00 rep=3 
+t=10 #42  explorer     PROPOSE                opt=A  str=0.74 rep=0 
+t=10 #43  rationalizer PROPOSE                opt=A  str=0.86 rep=0 (признано)
+t=10 #46  ego          ACKNOWLEDGE            opt=B  str=0.00 rep=2 
+t=11 #47  critic       OBJECT                 opt=A  str=0.88 rep=5 (признано)
+t=11 #48  rationalizer ASSESS                 opt=B  str=0.00 rep=2 
+t=11 #49  ego          ACKNOWLEDGE            opt=A  str=0.00 rep=4 
+t=12 #50  explorer     PROPOSE                opt=A  str=0.72 rep=1 
+t=12 #51  rationalizer PROPOSE                opt=A  str=0.83 rep=1 (признано)
+t=12 #54  ego          ACKNOWLEDGE            opt=A  str=0.00 rep=5 
+t=13 #55  critic       OBJECT                 opt=A  str=0.92 rep=6 
+t=13 #56  critic       OBJECT                 opt=B  str=0.39 rep=3 
+t=13 #57  ego          ACKNOWLEDGE            opt=A  str=0.00 rep=6 
+t=14 #58  explorer     PROPOSE                opt=A  str=0.77 rep=2 
+t=14 #61  rationalizer ASSESS                 opt=A  str=0.00 rep=1 
+t=14 #62  ego          ACKNOWLEDGE            opt=A  str=0.00 rep=7 
+t=14 #63  ego          DECIDE                 opt=defer str=0.05 rep=0 
+{
+  "scenario": "moderate_risk",
+  "profile": "ruminative",
+  "seed": 1,
+  "decision": "defer",
+  "reason": "timeout_no_consensus",
+  "ticks": 14,
+  "messages_submitted": 60,
+  "messages_granted": 30,
+  "rejected": 0,
+  "repeat_share": 0.706,
+  "attention_share": {
+    "critic": 0.5,
+    "guardian": 0.033,
+    "explorer": 0.133,
+    "rationalizer": 0.333,
+    "memory": 0.0
+  },
+  "conflicts_opened": 2,
+  "conflict_ticks": 18,
+  "stance_model_error_final": 0.097,
+  "influence_model_error_final": 0.1441,
+  "outcome_bad": null
+}
+трасса: evidence/trace_ruminative_moderate_seed1.jsonl
