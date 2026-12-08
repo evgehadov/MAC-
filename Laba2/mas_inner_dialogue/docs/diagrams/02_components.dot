@@ -1,0 +1,9 @@
+digraph G {
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  subgraph cluster_pkg { label="Пакет innerdialogue"; style=dashed;
+    M [label="messages.py\nMessage, Perf, Status"]; W [label="world.py\nEnvironment, Scenario, Option"]; P [label="profiles.py\nProfile, PROFILES"];
+    A [label="agents.py\nAgent, Critic, Guardian, Explorer,\nRationalizer, TraumaMemory, Ego"];
+    E [label="engine.py\nKernel, run_episode, run_series,\nsummarize, write_trace"]; C [label="__main__.py\nCLI: run, compare, series"]; }
+  T [label="tests/test_mas.py\nunittest", fillcolor="#e8f0e8"];
+  M -> A; M -> E; W -> E; P -> A; P -> E; A -> E; E -> C; E -> T [label="проверяется"]; A -> T;
+}

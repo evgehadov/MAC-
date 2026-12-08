@@ -1,0 +1,39 @@
+test_blocked_during_pause (test_mas.TestArbiterDecision.test_blocked_during_pause) ... ok
+test_blocked_while_check_pending (test_mas.TestArbiterDecision.test_blocked_while_check_pending) ... ok
+test_critic_veto_blocks_until_addressed (test_mas.TestArbiterDecision.test_critic_veto_blocks_until_addressed) ... ok
+test_decides_with_margin (test_mas.TestArbiterDecision.test_decides_with_margin) ... ok
+test_no_decision_during_orientation (test_mas.TestArbiterDecision.test_no_decision_during_orientation) ... ok
+test_budget_never_exceeded_in_any_run (test_mas.TestAttentionBudget.test_budget_never_exceeded_in_any_run) ... ok
+test_pause_halves_budget (test_mas.TestAttentionBudget.test_pause_halves_budget) ... ok
+test_check_quota_is_enforced (test_mas.TestAuthority.test_check_quota_is_enforced) ... ok
+test_critic_cannot_decide (test_mas.TestAuthority.test_critic_cannot_decide) ... ok
+test_ego_cannot_propose_and_memory_cannot_propose (test_mas.TestAuthority.test_ego_cannot_propose_and_memory_cannot_propose) ... ok
+test_memory_does_not_read_assess_in_weak_context_profile (test_mas.TestAuthority.test_memory_does_not_read_assess_in_weak_context_profile) ... ok
+test_acknowledge_marks_addressed_and_reduces_urgency (test_mas.TestConflictsAndRepetition.test_acknowledge_marks_addressed_and_reduces_urgency) ... ok
+test_conflict_opens_and_closes (test_mas.TestConflictsAndRepetition.test_conflict_opens_and_closes) ... ok
+test_ruminative_ack_reduces_urgency_less (test_mas.TestConflictsAndRepetition.test_ruminative_ack_reduces_urgency_less) ... ok
+test_confidence_decays_without_observation (test_mas.TestEpistemicModels.test_confidence_decays_without_observation) ... ok
+test_influence_estimate_moves_toward_observed_share (test_mas.TestEpistemicModels.test_influence_estimate_moves_toward_observed_share) ... ok
+test_model_update_rule (test_mas.TestEpistemicModels.test_model_update_rule) ... ok
+test_other_model_can_differ_from_actual_stance (test_mas.TestEpistemicModels.test_other_model_can_differ_from_actual_stance) ... ok
+test_own_model_excludes_self (test_mas.TestEpistemicModels.test_own_model_excludes_self) ... ok
+test_learning_rate_equals_context (test_mas.TestMemoryContextualization.test_learning_rate_equals_context) ... ok
+test_low_context_keeps_threat_after_info (test_mas.TestMemoryContextualization.test_low_context_keeps_threat_after_info) ... ok
+test_activation_spends_budget_and_logs (test_mas.TestMessageLifecycle.test_activation_spends_budget_and_logs) ... ok
+test_new_position_supersedes_old_one (test_mas.TestMessageLifecycle.test_new_position_supersedes_old_one) ... ok
+test_pending_bid_expires_after_ttl (test_mas.TestMessageLifecycle.test_pending_bid_expires_after_ttl) ... ok
+test_repeat_index_counts_previous_granted_signatures (test_mas.TestMessageLifecycle.test_repeat_index_counts_previous_granted_signatures) ... ok
+test_submit_sets_pending_and_unique_ids (test_mas.TestMessageLifecycle.test_submit_sets_pending_and_unique_ids) ... ok
+test_four_profiles_differ (test_mas.TestProfilesSpec.test_four_profiles_differ) ... ok
+test_unstable_weights_change_with_arousal (test_mas.TestProfilesSpec.test_unstable_weights_change_with_arousal) ... ok
+test_assess_sets_quality_and_addresses_claim (test_mas.TestRationalizerAudit.test_assess_sets_quality_and_addresses_claim) ... ok
+test_ego_discounts_low_quality_claim (test_mas.TestRationalizerAudit.test_ego_discounts_low_quality_claim) ... ok
+test_deterministic_for_same_seed (test_mas.TestRunsAndTrace.test_deterministic_for_same_seed) ... ok
+test_every_episode_ends_with_exactly_one_decide (test_mas.TestRunsAndTrace.test_every_episode_ends_with_exactly_one_decide) ... ok
+test_series_carries_memory_threat_between_episodes (test_mas.TestRunsAndTrace.test_series_carries_memory_threat_between_episodes) ... ok
+test_trace_is_valid_jsonl_with_all_messages (test_mas.TestRunsAndTrace.test_trace_is_valid_jsonl_with_all_messages) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.136s
+
+OK

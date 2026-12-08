@@ -1,0 +1,10 @@
+digraph G { rankdir=LR; nodesep=0.5; graph [fontname="DejaVu Sans"]; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=13]; edge [fontname="DejaVu Sans", fontsize=11];
+  M [label="Менеджер (Эго)", fillcolor="#e8e8f4"]; C [label="Исполнители\n(агенты с заявками)"]; K [label="Ядро:\nвнимание выделено", fillcolor="#f4ecd8"];
+  M -> C [label="1. CFP: раунд\n(рассылка, 5 сообщений)"];
+  C -> M [label="2. PROPOSAL: лучшая заявка\nи её ценность"];
+  M -> M [label="3. выбор по оценке\n(вес x ценность x\nскидка x качество)"];
+  M -> C [label="4. ACCEPT победителю,\nREJECT остальным"];
+  M -> K [label="5. выдать 1 единицу внимания"];
+  K -> C [label="6. новая позиция видна всем:\nмодели обновляются", style=dashed];
+  C -> M [label="повтор, пока есть\nединицы внимания", style=dotted, constraint=false];
+}

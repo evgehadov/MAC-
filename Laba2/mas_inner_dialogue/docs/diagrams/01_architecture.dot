@@ -1,0 +1,20 @@
+digraph G {
+  nodesep=0.35; ranksep=0.55;
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  ENV [label="Внешняя среда\nситуация, истинные параметры,\nвнешняя проверка (INFO)", fillcolor="#e8f0e8"];
+  subgraph cluster_core { label="Ядро (не агент)"; style=dashed; fontname="DejaVu Sans";
+    BB [label="Blackboard\nжурнал сообщений"]; AC [label="Контроль полномочий\nи квот"]; BU [label="Бюджет внимания\nна такт"]; SY [label="Системное состояние\nвозбуждение, пауза, конфликты"]; }
+  subgraph cluster_ag { label="Функциональные агенты (BDI)"; style=dashed; fontname="DejaVu Sans";
+    CR [label="Критик"]; GU [label="Опекун"]; EX [label="Исследователь"]; RA [label="Рационализатор"]; ME [label="Агент травматической\nпамяти"]; }
+  EGO [label="Эго - арбитр\n(агент)", fillcolor="#e8e8f4"];
+  OUT [label="Итоговое решение\nи протокол (JSONL)", fillcolor="#f4ecd8"];
+  ENV -> BB [label="SITUATION, INFO"];
+  CR -> AC [label="заявки"]; GU -> AC; EX -> AC; RA -> AC; ME -> AC;
+  AC -> BU;
+  EGO -> BU [label="распределение внимания,\nACKNOWLEDGE, пауза"];
+  BU -> BB [label="выделено: ACTIVE"];
+  BB -> CR [label="чтение по правам", style=dashed]; BB -> GU [style=dashed]; BB -> EX [style=dashed]; BB -> RA [style=dashed]; BB -> ME [style=dashed];
+  BB -> EGO; BB -> SY; SY -> EGO [label="возбуждение,\nконфликты"];
+  EX -> ENV [label="REQUEST_INFO"]; CR -> ENV [label="REQUEST_CHECK"];
+  EGO -> OUT [label="DECIDE"];
+}

@@ -1,0 +1,17 @@
+digraph G {
+  nodesep=0.35; ranksep=0.55;
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  subgraph cluster_exec { label="Исполнительные роли (формируют позиции)"; style=dashed;
+    CR [label="Критик\nOBJECT, REQUEST_CHECK, JUSTIFY\nквота проверок: 1"];
+    GU [label="Опекун\nPROPOSE (самый безопасный вариант), OBJECT,\nREQUEST_PAUSE, JUSTIFY"];
+    EX [label="Исследователь\nPROPOSE, REQUEST_INFO, JUSTIFY\nквота запросов: 2"];
+    ME [label="Агент памяти\nOBJECT, JUSTIFY"]; }
+  subgraph cluster_ctl { label="Контролирующая роль"; style=dashed;
+    RA [label="Рационализатор\nPROPOSE, OBJECT, REQUEST_JUSTIFICATION,\nASSESS, JUSTIFY", fillcolor="#e8f0e8"]; }
+  subgraph cluster_co { label="Координирующая роль"; style=dashed;
+    EGO [label="Эго - арбитр\nACKNOWLEDGE, DECIDE\nраспределяет внимание, решает о паузе и решении", fillcolor="#e8e8f4"]; }
+  KER [label="Ядро: проверка прав, квоты, бюджет внимания", fillcolor="#f4ecd8"];
+  RA -> CR [label="аудит возражений"]; RA -> ME [label="аудит возражений"];
+  EGO -> CR [label="внимание, признание"]; EGO -> GU; EGO -> EX; EGO -> ME; EGO -> RA;
+  KER -> EGO [style=dotted, label="ограничивает"]; KER -> CR [style=dotted]; KER -> GU [style=dotted]; KER -> EX [style=dotted]; KER -> ME [style=dotted]; KER -> RA [style=dotted];
+}

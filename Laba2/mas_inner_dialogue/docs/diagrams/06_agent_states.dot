@@ -1,0 +1,11 @@
+digraph G {
+  nodesep=0.35; ranksep=0.55;
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", shape=ellipse, style=filled, fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  start [shape=point]; fin [shape=doublecircle, label="DECIDE", fillcolor="#f4ecd8"];
+  Perc [label="Восприятие"]; Del [label="Размышление"]; Sil [label="Молчание"]; Bid [label="Заявка"]; Wait [label="Ожидание\n(PENDING)"]; Act [label="Действует\n(ACTIVE)"]; Exp [label="Просрочена"]; Ack [label="Признана"]; Wd [label="Отозвана"];
+  start -> Perc; Perc -> Del [label="убеждения и модели\nобновлены"]; Del -> Sil [label="позиции нет или\nона уже представлена"]; Del -> Bid [label="есть позиция\nи можно заявлять"]; Bid -> Wait;
+  Wait -> Act [label="внимание\nвыделено"]; Wait -> Exp [label="ttl истёк"]; Exp -> Del [label="настойчивость\nвыросла"];
+  Act -> Ack [label="ACKNOWLEDGE,\nJUSTIFY, ASSESS"]; Act -> Del [label="настойчивость >= порога\nи прошло >= 2 тактов: повтор"]; Act -> Wd [label="позиция\nбольше не держится"];
+  Ack -> Sil [label="настойчивость\nснизилась"]; Ack -> Del [label="настойчивость\nвысокая или\nпозиция сдвинулась"];
+  Sil -> Perc [label="новый такт"]; Wd -> Perc; Act -> fin [style=dashed, label="решение\nпринято"];
+}

@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; nodesep=0.5; graph [fontname="DejaVu Sans"]; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=13]; edge [fontname="DejaVu Sans", fontsize=11];
+  A [label="Агенты\n(5)"]; D [label="Диспетчер (Эго)", fillcolor="#e8e8f4"]; K [label="Ядро:\nвнимание выделено,\nсообщение ACTIVE", fillcolor="#f4ecd8"];
+  A -> D [label="1. BID: заявка\n(новая, один раз)"];
+  D -> D [label="2. ранжирование:\nвес x важность x\nскидка на повтор x качество"];
+  D -> K [label="3. выдать внимание\nпо убыванию оценки"];
+  D -> A [label="4. DIRECTIVE\nна каждую выданную заявку"];
+}
