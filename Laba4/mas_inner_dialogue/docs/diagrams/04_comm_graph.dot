@@ -1,0 +1,14 @@
+digraph G {
+  nodesep=0.35; ranksep=0.55;
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", shape=ellipse, style=filled, fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  ALL [shape=box, style="rounded,filled", fillcolor="#f4ecd8", label="все агенты и Эго\n(широковещательно через Blackboard)"];
+  CR [label="Критик"]; GU [label="Опекун"]; EX [label="Исследователь"]; RA [label="Рационализатор"]; ME [label="Память"]; EGO [label="Эго", fillcolor="#e8e8f4"]; ENV [label="Среда", fillcolor="#e8f0e8"];
+  CR -> ALL [label="OBJECT"]; GU -> ALL [label="PROPOSE, OBJECT"]; EX -> ALL [label="PROPOSE"]; RA -> ALL [label="PROPOSE, OBJECT"]; ME -> ALL [label="OBJECT"];
+  RA -> CR [label="REQUEST_JUSTIFICATION, ASSESS"]; RA -> ME [label="REQUEST_JUSTIFICATION, ASSESS"];
+  CR -> RA [label="JUSTIFY"]; ME -> RA [label="JUSTIFY"];
+  GU -> EGO [label="REQUEST_PAUSE"];
+  EGO -> CR [label="ACKNOWLEDGE"]; EGO -> GU [label="ACKNOWLEDGE"]; EGO -> EX [label="ACKNOWLEDGE"]; EGO -> RA [label="ACKNOWLEDGE"]; EGO -> ME [label="ACKNOWLEDGE"];
+  EGO -> ALL [label="DECIDE"];
+  EX -> ENV [label="REQUEST_INFO"]; CR -> ENV [label="REQUEST_CHECK"];
+  ENV -> ALL [label="SITUATION, INFO"];
+}

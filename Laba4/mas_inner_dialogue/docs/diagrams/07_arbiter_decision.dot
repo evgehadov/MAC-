@@ -1,0 +1,9 @@
+digraph G {
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  S [label="Проверка решения (каждый такт)", fillcolor="#e8e8f4"];
+  q1 [shape=diamond, label="такт < min_ticks?"]; q2 [shape=diamond, label="лучший net >= theta\nи отрыв >= delta?"]; q3 [shape=diamond, label="активна пауза?"]; q4 [shape=diamond, label="по варианту ожидается\nпроверка?"]; q5 [shape=diamond, label="непризнанное возражение Критика\nс силой >= veto_thr?"];
+  N [label="net(o) = сумма по последним позициям:\nзнак x сила x качество обоснования x вес автора,\nделённая на сумму весов"];
+  w1 [label="ждать: orientation"]; w2 [label="ждать: no_margin"]; w3 [label="ждать: pause"]; w4 [label="ждать: check_pending"]; w5 [label="ждать: critic_veto"];
+  D [label="DECIDE: вариант o", fillcolor="#f4ecd8"];
+  S -> q1; q1 -> w1 [label="да"]; q1 -> N [label="нет"]; N -> q2; q2 -> w2 [label="нет"]; q2 -> q3 [label="да"]; q3 -> w3 [label="да"]; q3 -> q4 [label="нет"]; q4 -> w4 [label="да"]; q4 -> q5 [label="нет"]; q5 -> w5 [label="да"]; q5 -> D [label="нет"];
+}

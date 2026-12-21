@@ -1,0 +1,14 @@
+Выход прототипа, не результаты исследования. seeds = 10
+сценарий      профиль      решение   такты сообщ. повторы конфл. ош.мод.
+safe_pattern  baseline     A,B,defer   5.2    5.4    0.09    0.3    0.29
+safe_pattern  ruminative   A,B,defer   5.7   10.1    0.22    0.3    0.28
+safe_pattern  weak_context A,B,defer   5.6    9.1    0.16    1.2    0.27
+safe_pattern  unstable     A,B,defer   8.0    6.0    0.18    0.3    0.29
+moderate_risk baseline     A,B,defer  10.7    6.1    0.21    0.7    0.25
+moderate_risk ruminative   A,B,C,defer   7.4   11.1    0.31    1.1    0.28
+moderate_risk weak_context A,B,defer  10.7    6.1    0.21    0.7    0.25
+moderate_risk unstable     A,B,C,defer   8.5    5.6    0.14    0.7    0.26
+high_risk     baseline     B,C,defer   6.3    7.0    0.08    1.1    0.32
+high_risk     ruminative   C,defer     8.5   17.9    0.49    1.2    0.24
+high_risk     weak_context B,C,defer   6.3    8.2    0.12    1.1    0.32
+high_risk     unstable     B,C,defer   6.3    7.7    0.09    1.2    0.31

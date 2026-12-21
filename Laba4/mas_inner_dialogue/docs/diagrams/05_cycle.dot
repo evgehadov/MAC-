@@ -1,0 +1,16 @@
+digraph G {
+  rankdir=TB; fontname="DejaVu Sans"; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  s1 [label="1. Среда: INFO по ранее запрошенной проверке\n(Ядро вычитает цену из бюджета такта)", fillcolor="#e8f0e8"];
+  s2 [label="2. Агенты читают новые ACTIVE-сообщения\n(по правам чтения), обновляют убеждения\nи модели других агентов"];
+  s3 [label="3. Агенты: настойчивость, намерения, заявки PENDING\n(возможна отдельная заявка JUSTIFY, ASSESS, REQUEST_*)"];
+  s4 [label="4. Эго: заявка ACKNOWLEDGE на самую настойчивую\nнепризнанную позицию", fillcolor="#e8e8f4"];
+  s5 [label="5. Эго: порядок заявок = вес x важность x новизна x качество", fillcolor="#e8e8f4"];
+  s6 [label="6. Ядро: выделяет внимание по порядку в пределах бюджета,\nпроверяет права и квоты (ACTIVE / REJECTED)", fillcolor="#f4ecd8"];
+  s7 [label="7. Ядро и Эго: пауза, конфликты, возбуждение", fillcolor="#f4ecd8"];
+  s8 [label="8. Эго: проверка условий решения (схема 7)", fillcolor="#e8e8f4"];
+  d [shape=diamond, label="решение\nпринято?"];
+  e1 [label="DECIDE: вариант", fillcolor="#f4ecd8"];
+  e2 [label="Ядро: заявки без внимания стареют,\nследующий такт"];
+  e3 [label="max_ticks: DECIDE defer"];
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7 -> s8 -> d; d -> e1 [label="да"]; d -> e2 [label="нет"]; e2 -> s1 [label="t+1"]; e2 -> e3 [label="t = max", style=dashed];
+}
