@@ -1,0 +1,14 @@
+digraph G { rankdir=TB; nodesep=0.4; ranksep=0.45; graph [fontname="DejaVu Sans"]; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  P [label="Позиция агента\nполучила внимание"];
+  M [label="Монитор проверяет нормы", fillcolor="#e8f0e8"];
+  N1 [label="Норма 1 (запрет):\nповтор без новых оснований\n(изменение оценки < 0,15)"];
+  N2 [label="Норма 2 (запрет):\nдоля внимания > 0,4\nв окне из 4 тактов"];
+  V [shape=diamond, label="нарушение?"];
+  S [label="Санкция:\nвес x 0,5 на 2 такта", fillcolor="#f4ecd8"];
+  RS [label="Репутационная санкция\n(если репутация включена):\ns + 1", fillcolor="#f4ecd8"];
+  I [label="Внешняя проверка риска (INFO)\nили исход решения"];
+  RP [label="Реестр: утверждение\nподтверждено (r+1) или нет (s+1)\nE = (r+1)/(r+s+2)", fillcolor="#e8f0e8"];
+  F [label="Вес влияния x 2E\nвето Критика при E >= 0,25"];
+  P -> M; M -> N1; M -> N2; N1 -> V; N2 -> V; V -> S [label="да"]; V -> RS [label="да", style=dashed];
+  I -> RP; RS -> RP [style=dashed]; RP -> F;
+}

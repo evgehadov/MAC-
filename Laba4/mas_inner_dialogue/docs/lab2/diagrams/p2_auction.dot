@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; nodesep=0.5; graph [fontname="DejaVu Sans"]; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=13]; edge [fontname="DejaVu Sans", fontsize=11];
+  E [label="Аукционист (Эго)", fillcolor="#e8e8f4"]; A [label="Агенты\n(5) с кошельками"]; K [label="Ядро:\nвнимание выделено", fillcolor="#f4ecd8"];
+  E -> A [label="1. CFP: объявление\n(рассылка, 5 сообщений)"];
+  A -> E [label="2. BID: запечатанная ставка\nпо каждой ожидающей заявке\n= min(важность, кошелёк)"];
+  E -> E [label="3. s лучших ставок побеждают;\nцена = (s+1)-я ставка"];
+  E -> K [label="4. выдать внимание победителям"];
+  E -> A [label="5. AWARD победителю;\nсписание цены из кошелька"];
+}

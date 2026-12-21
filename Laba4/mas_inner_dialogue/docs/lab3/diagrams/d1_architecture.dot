@@ -1,0 +1,16 @@
+digraph G { compound=true; rankdir=TB; nodesep=0.4; ranksep=0.6; graph [fontname="DejaVu Sans"]; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  subgraph cluster_ag { label="Агенты (как в ЛР 1)"; style=dashed; fontname="DejaVu Sans";
+    CR [label="Критик"]; GU [label="Опекун"]; EX [label="Исследователь"]; RA [label="Рационализатор"]; ME [label="Агент памяти"]; }
+  BB [label="Ядро: Blackboard,\nправа, бюджет внимания", fillcolor="#f4ecd8"];
+  EGO [label="Эго: диспетчер, признание,\nрешение по порогам", fillcolor="#e8e8f4"];
+  MON [label="Монитор норм\n(новый, не агент)", fillcolor="#e8f0e8"];
+  REG [label="Реестр репутации\n(новый)", fillcolor="#e8f0e8"];
+  MED [label="Медиатор и арбитр\n(новая роль Эго)", fillcolor="#e8f0e8"];
+  ENV [label="Внешняя проверка\nи исход решения", fillcolor="#f4f4f4"];
+  CR -> BB; GU -> BB; EX -> BB; RA -> BB; ME -> BB;
+  BB -> MON [label="выданное внимание,\nпозиции"]; MON -> EGO [label="санкция:\nвес x 0,5 на 2 такта"];
+  ENV -> REG [label="INFO, исход:\nподтверждено или нет"]; REG -> EGO [label="множитель веса\nи право вето"];
+  BB -> EGO; EGO -> BB [label="внимание, ACKNOWLEDGE"];
+  EGO -> MED [label="тупик или конец срока"]; MED -> CR [lhead=cluster_ag, label="бюллетени,\nпредложение, голосование\n(со всеми агентами)", style=dashed, dir=both];
+  MED -> BB [label="DECIDE"];
+}

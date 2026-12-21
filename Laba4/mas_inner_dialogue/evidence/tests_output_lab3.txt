@@ -1,0 +1,103 @@
+test_demo_page_contains_all_conditions (test_lab3.TestDemo3.test_demo_page_contains_all_conditions) ... /home/claude/mas/tests/test_lab3.py:350: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp55c3w6um/x.html' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_base_condition_reproduces_lab2_dispatch (test_lab3.TestEpisodeIntegration.test_base_condition_reproduces_lab2_dispatch)
+Условие base не меняет поведение прототипа лаб. 2 (сверка с сохранённым CSV лаб. 2). ... ok
+test_budget_never_exceeded_in_any_condition (test_lab3.TestEpisodeIntegration.test_budget_never_exceeded_in_any_condition) ... ok
+test_deterministic_for_every_condition (test_lab3.TestEpisodeIntegration.test_deterministic_for_every_condition) ... ok
+test_no_deadlock_when_negotiation_is_on (test_lab3.TestEpisodeIntegration.test_no_deadlock_when_negotiation_is_on) ... ok
+test_rep_condition_applies_reputation_to_weights (test_lab3.TestEpisodeIntegration.test_rep_condition_applies_reputation_to_weights) ... ok
+test_reputation_is_tracked_but_unused_without_rep_condition (test_lab3.TestEpisodeIntegration.test_reputation_is_tracked_but_unused_without_rep_condition) ... ok
+test_sanctions_only_when_norms_are_on (test_lab3.TestEpisodeIntegration.test_sanctions_only_when_norms_are_on) ... ok
+test_series_carries_reputation_and_memory (test_lab3.TestEpisodeIntegration.test_series_carries_reputation_and_memory) ... ok
+test_defer_gives_zero_utility_and_is_safe (test_lab3.TestMetrics3.test_defer_gives_zero_utility_and_is_safe) ... ok
+test_metric_identities (test_lab3.TestMetrics3.test_metric_identities) ... ok
+test_negotiated_time_is_counted (test_lab3.TestMetrics3.test_negotiated_time_is_counted) ... ok
+test_agreement_in_first_round_and_message_counts (test_lab3.TestNegotiation.test_agreement_in_first_round_and_message_counts) ... ok
+test_arbitration_is_maximin (test_lab3.TestNegotiation.test_arbitration_is_maximin)
+Нэш предлагает A (четверо довольны), но Памяти A нестерпим; арбитр берёт вариант с наибольшей ... ok
+test_concessions_accumulate_until_acceptance (test_lab3.TestNegotiation.test_concessions_accumulate_until_acceptance) ... ok
+test_proposal_is_weighted_nash_choice (test_lab3.TestNegotiation.test_proposal_is_weighted_nash_choice) ... ok
+test_reputation_changes_bargaining_power (test_lab3.TestNegotiation.test_reputation_changes_bargaining_power) ... ok
+test_small_concession_step_leads_to_arbitration (test_lab3.TestNegotiation.test_small_concession_step_leads_to_arbitration) ... ok
+test_dominance_window_and_minimum_total (test_lab3.TestNormsAndSanctions.test_dominance_window_and_minimum_total) ... ok
+test_even_attention_is_not_a_violation (test_lab3.TestNormsAndSanctions.test_even_attention_is_not_a_violation) ... ok
+test_measurement_without_sanctions (test_lab3.TestNormsAndSanctions.test_measurement_without_sanctions) ... ok
+test_repeat_without_new_grounds_is_detected_only_below_eps (test_lab3.TestNormsAndSanctions.test_repeat_without_new_grounds_is_detected_only_below_eps) ... ok
+test_reputational_sanction_only_with_reputation (test_lab3.TestNormsAndSanctions.test_reputational_sanction_only_with_reputation) ... ok
+test_sanction_reduces_weight_for_limited_time (test_lab3.TestNormsAndSanctions.test_sanction_reduces_weight_for_limited_time) ... ok
+test_claim_check_uses_only_risk_comparable_agents_and_tolerance (test_lab3.TestReputation.test_claim_check_uses_only_risk_comparable_agents_and_tolerance) ... ok
+test_forgetting (test_lab3.TestReputation.test_forgetting) ... ok
+test_initial_and_beta_formula (test_lab3.TestReputation.test_initial_and_beta_formula) ... ok
+test_outcome_update (test_lab3.TestReputation.test_outcome_update) ... ok
+test_reputation_scales_weight_and_veto_access (test_lab3.TestReputation.test_reputation_scales_weight_and_veto_access) ... ok
+test_blocked_during_pause (test_mas.TestArbiterDecision.test_blocked_during_pause) ... ok
+test_blocked_while_check_pending (test_mas.TestArbiterDecision.test_blocked_while_check_pending) ... ok
+test_critic_veto_blocks_until_addressed (test_mas.TestArbiterDecision.test_critic_veto_blocks_until_addressed) ... ok
+test_decides_with_margin (test_mas.TestArbiterDecision.test_decides_with_margin) ... ok
+test_no_decision_during_orientation (test_mas.TestArbiterDecision.test_no_decision_during_orientation) ... ok
+test_budget_never_exceeded_in_any_run (test_mas.TestAttentionBudget.test_budget_never_exceeded_in_any_run) ... ok
+test_pause_halves_budget (test_mas.TestAttentionBudget.test_pause_halves_budget) ... ok
+test_check_quota_is_enforced (test_mas.TestAuthority.test_check_quota_is_enforced) ... ok
+test_critic_cannot_decide (test_mas.TestAuthority.test_critic_cannot_decide) ... ok
+test_ego_cannot_propose_and_memory_cannot_propose (test_mas.TestAuthority.test_ego_cannot_propose_and_memory_cannot_propose) ... ok
+test_memory_does_not_read_assess_in_weak_context_profile (test_mas.TestAuthority.test_memory_does_not_read_assess_in_weak_context_profile) ... ok
+test_acknowledge_marks_addressed_and_reduces_urgency (test_mas.TestConflictsAndRepetition.test_acknowledge_marks_addressed_and_reduces_urgency) ... ok
+test_conflict_opens_and_closes (test_mas.TestConflictsAndRepetition.test_conflict_opens_and_closes) ... ok
+test_ruminative_ack_reduces_urgency_less (test_mas.TestConflictsAndRepetition.test_ruminative_ack_reduces_urgency_less) ... ok
+test_confidence_decays_without_observation (test_mas.TestEpistemicModels.test_confidence_decays_without_observation) ... ok
+test_influence_estimate_moves_toward_observed_share (test_mas.TestEpistemicModels.test_influence_estimate_moves_toward_observed_share) ... ok
+test_model_update_rule (test_mas.TestEpistemicModels.test_model_update_rule) ... ok
+test_other_model_can_differ_from_actual_stance (test_mas.TestEpistemicModels.test_other_model_can_differ_from_actual_stance) ... ok
+test_own_model_excludes_self (test_mas.TestEpistemicModels.test_own_model_excludes_self) ... ok
+test_learning_rate_equals_context (test_mas.TestMemoryContextualization.test_learning_rate_equals_context) ... ok
+test_low_context_keeps_threat_after_info (test_mas.TestMemoryContextualization.test_low_context_keeps_threat_after_info) ... ok
+test_activation_spends_budget_and_logs (test_mas.TestMessageLifecycle.test_activation_spends_budget_and_logs) ... ok
+test_new_position_supersedes_old_one (test_mas.TestMessageLifecycle.test_new_position_supersedes_old_one) ... ok
+test_pending_bid_expires_after_ttl (test_mas.TestMessageLifecycle.test_pending_bid_expires_after_ttl) ... ok
+test_repeat_index_counts_previous_granted_signatures (test_mas.TestMessageLifecycle.test_repeat_index_counts_previous_granted_signatures) ... ok
+test_submit_sets_pending_and_unique_ids (test_mas.TestMessageLifecycle.test_submit_sets_pending_and_unique_ids) ... ok
+test_four_profiles_differ (test_mas.TestProfilesSpec.test_four_profiles_differ) ... ok
+test_unstable_weights_change_with_arousal (test_mas.TestProfilesSpec.test_unstable_weights_change_with_arousal) ... ok
+test_assess_sets_quality_and_addresses_claim (test_mas.TestRationalizerAudit.test_assess_sets_quality_and_addresses_claim) ... ok
+test_ego_discounts_low_quality_claim (test_mas.TestRationalizerAudit.test_ego_discounts_low_quality_claim) ... ok
+test_deterministic_for_same_seed (test_mas.TestRunsAndTrace.test_deterministic_for_same_seed) ... ok
+test_every_episode_ends_with_exactly_one_decide (test_mas.TestRunsAndTrace.test_every_episode_ends_with_exactly_one_decide) ... ok
+test_series_carries_memory_threat_between_episodes (test_mas.TestRunsAndTrace.test_series_carries_memory_threat_between_episodes) ... ok
+test_trace_is_valid_jsonl_with_all_messages (test_mas.TestRunsAndTrace.test_trace_is_valid_jsonl_with_all_messages) ... ok
+test_bid_is_capped_by_wallet (test_mechanisms.TestAuction.test_bid_is_capped_by_wallet) ... ok
+test_income_scales_with_weight_and_respects_cap (test_mechanisms.TestAuction.test_income_scales_with_weight_and_respects_cap) ... ok
+test_price_is_zero_when_bids_do_not_exceed_slots (test_mechanisms.TestAuction.test_price_is_zero_when_bids_do_not_exceed_slots) ... ok
+test_wallet_never_negative_in_runs (test_mechanisms.TestAuction.test_wallet_never_negative_in_runs) ... ok
+test_winners_are_top_bids_and_price_is_highest_losing_bid (test_mechanisms.TestAuction.test_winners_are_top_bids_and_price_is_highest_losing_bid) ... ok
+test_agents_update_models_within_the_tick_after_award (test_mechanisms.TestContractNet.test_agents_update_models_within_the_tick_after_award) ... ok
+test_manager_picks_highest_score_each_round (test_mechanisms.TestContractNet.test_manager_picks_highest_score_each_round) ... ok
+test_redundant_position_is_withheld (test_mechanisms.TestContractNet.test_redundant_position_is_withheld) ... ok
+test_round_message_counts (test_mechanisms.TestContractNet.test_round_message_counts)
+Пять агентов с заявками JUSTIFY (без скидок): раунды 1-3 дают 5+4+3 предложений. ... ok
+test_value_is_discounted_by_expected_agreement (test_mechanisms.TestContractNet.test_value_is_discounted_by_expected_agreement) ... ok
+test_carried_over_bids_are_not_counted_again (test_mechanisms.TestDispatch.test_carried_over_bids_are_not_counted_again) ... ok
+test_control_messages_bid_and_directive (test_mechanisms.TestDispatch.test_control_messages_bid_and_directive) ... ok
+test_matches_independent_reference_ranking (test_mechanisms.TestDispatch.test_matches_independent_reference_ranking)
+Диспетчеризация выдаёт внимание ровно по независимо посчитанному порядку. ... ok
+test_budget_never_exceeded_for_every_mechanism (test_mechanisms.TestExperimentalControl.test_budget_never_exceeded_for_every_mechanism) ... ok
+test_deterministic_for_every_mechanism (test_mechanisms.TestExperimentalControl.test_deterministic_for_every_mechanism) ... ok
+test_every_episode_has_one_decide_for_every_mechanism (test_mechanisms.TestExperimentalControl.test_every_episode_has_one_decide_for_every_mechanism) ... ok
+test_observations_are_identical_across_mechanisms (test_mechanisms.TestExperimentalControl.test_observations_are_identical_across_mechanisms)
+Парный план: при одном зерне агенты начинают с одинаковых наблюдений. ... ok
+test_outcome_stream_is_independent_of_info_requests (test_mechanisms.TestExperimentalControl.test_outcome_stream_is_independent_of_info_requests) ... ok
+test_refine_noise_does_not_depend_on_call_order (test_mechanisms.TestExperimentalControl.test_refine_noise_does_not_depend_on_call_order) ... ok
+test_each_message_delivered_once_and_respects_read_rights (test_mechanisms.TestKernelDelivery.test_each_message_delivered_once_and_respects_read_rights) ... ok
+test_control_types_match_protocol (test_mechanisms.TestMetrics.test_control_types_match_protocol) ... ok
+test_gini (test_mechanisms.TestMetrics.test_gini) ... ok
+test_regret_definition (test_mechanisms.TestMetrics.test_regret_definition) ... ok
+test_snapshots_carry_control_counts (test_mechanisms.TestMetrics.test_snapshots_carry_control_counts) ... ok
+test_total_messages_is_sum_of_parts (test_mechanisms.TestMetrics.test_total_messages_is_sum_of_parts) ... ok
+test_three_mechanisms (test_mechanisms.TestRegistry.test_three_mechanisms) ... ok
+test_unknown_mechanism_raises (test_mechanisms.TestRegistry.test_unknown_mechanism_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 90 tests in 1.040s
+
+OK

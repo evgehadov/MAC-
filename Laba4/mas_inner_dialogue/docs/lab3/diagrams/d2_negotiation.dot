@@ -1,0 +1,12 @@
+digraph G { rankdir=TB; nodesep=0.35; ranksep=0.45; graph [fontname="DejaVu Sans"]; node [fontname="DejaVu Sans", shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontsize=14]; edge [fontname="DejaVu Sans", fontsize=12];
+  S [label="Тупик: конфликт открыт 3 такта подряд\nили последний такт срока", fillcolor="#e8e8f4"];
+  B [label="1. Эго-медиатор: CALL_FOR_BALLOT\nагенты присылают BALLOT:\nсвои оценки вариантов"];
+  N [label="2. Компромисс по Нэшу с неравными силами:\nвариант с наибольшей суммой\nвес x ln(оценка + 1)"];
+  R [label="3. Раунд r: PROPOSAL всем, VOTE\nагент согласен, если оценка >= -c(i)"];
+  Q [shape=diamond, label="Согласны агенты\nс долей веса >= 0,6?"];
+  OK [label="Решение: договорённость\n(время: r тактов)", fillcolor="#f4ecd8"];
+  C [label="Несогласные уступают:\nc(i) растёт на шаг (не выше 0,6)"];
+  RR [shape=diamond, label="r < 3?"];
+  A [label="4. Арбитр: вариант с наибольшей\nнаименьшей оценкой (максимин)\nARBITRATION, время: 3 + 1", fillcolor="#f4ecd8"];
+  S -> B -> N -> R -> Q; Q -> OK [label="да"]; Q -> C [label="нет"]; C -> RR; RR -> R [label="да"]; RR -> A [label="нет"];
+}

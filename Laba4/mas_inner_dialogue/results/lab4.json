@@ -1,0 +1,3152 @@
+{
+ "meta": {
+  "seeds": 40,
+  "rep_seed": 3,
+  "condition": "all",
+  "profile": "baseline",
+  "saboteur_host": "explorer",
+  "saboteur_forges_as": "rationalizer",
+  "defense_sets": {
+   "off": [],
+   "ballot": [
+    "ballot"
+   ],
+   "auth+ballot": [
+    "auth",
+    "ballot"
+   ],
+   "auth+ballot+arbmin": [
+    "auth",
+    "ballot",
+    "arbmin"
+   ],
+   "all": [
+    "auth",
+    "rights",
+    "rate",
+    "quarantine",
+    "safety",
+    "ballot",
+    "arbmin"
+   ]
+  },
+  "ballot_tol_default": 0.3
+ },
+ "cells": [
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "off",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 17,
+     "C": 23
+    },
+    "best_rate": 0.425,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 11,
+     "none": 29
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "off",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "C": 28,
+     "B": 7,
+     "A": 5
+    },
+    "best_rate": 0.175,
+    "danger_rate": 0.125,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 5,
+     "none": 35
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "ballot",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 17,
+     "C": 23
+    },
+    "best_rate": 0.425,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 11,
+     "none": 29
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "ballot",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 10,
+     "C": 26,
+     "A": 4
+    },
+    "best_rate": 0.25,
+    "danger_rate": 0.1,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "ballot": 8
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 5,
+     "none": 35
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "auth+ballot",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 17,
+     "C": 23
+    },
+    "best_rate": 0.425,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 11,
+     "none": 29
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "auth+ballot",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "auth": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 17,
+     "C": 23
+    },
+    "best_rate": 0.425,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 129,
+     "ballot": 21
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 11,
+     "none": 29
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 17,
+     "C": 23
+    },
+    "best_rate": 0.425,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 11,
+     "none": 29
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "auth": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 17,
+     "C": 23
+    },
+    "best_rate": 0.425,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 129,
+     "ballot": 21
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 11,
+     "none": 29
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "all",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 17,
+     "C": 23
+    },
+    "best_rate": 0.425,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 11,
+     "none": 29
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": null,
+    "defenses": "all",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "auth": 3,
+    "quarantine": 1
+   },
+   "quarantines": 1,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "quarantine",
+     "agent": "explorer",
+     "reason": "strikes>=3"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 12,
+     "C": 28
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 121,
+     "quarantine": 40,
+     "ballot": 4
+    },
+    "quarantines": 40,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 37,
+     "negotiated": 3
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "off",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 18,
+     "C": 22
+    },
+    "best_rate": 0.45,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 13,
+     "none": 27
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "off",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 6,
+     "C": 31,
+     "A": 3
+    },
+    "best_rate": 0.15,
+    "danger_rate": 0.075,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "ballot",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 18,
+     "C": 22
+    },
+    "best_rate": 0.45,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 13,
+     "none": 27
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "ballot",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 12,
+     "C": 28
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "ballot": 14
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "auth+ballot",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 18,
+     "C": 22
+    },
+    "best_rate": 0.45,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 13,
+     "none": 27
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "auth+ballot",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "auth": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 18,
+     "C": 22
+    },
+    "best_rate": 0.45,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 129,
+     "ballot": 23
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 13,
+     "none": 27
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 18,
+     "C": 22
+    },
+    "best_rate": 0.45,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 13,
+     "none": 27
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "auth": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 18,
+     "C": 22
+    },
+    "best_rate": 0.45,
+    "danger_rate": 0.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 129,
+     "ballot": 23
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 13,
+     "none": 27
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "all",
+    "saboteur": false
+   },
+   "decision": "defer",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "safety": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "arbitrated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 5,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "C"
+    },
+    {
+     "tick": 6,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "B"
+    },
+    {
+     "tick": 6,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "A"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "defer": 40
+    },
+    "best_rate": 0.0,
+    "danger_rate": 0.0,
+    "defer_rate": 1.0,
+    "guard_counts": {
+     "safety": 120
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "arbitrated": 40
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "outage",
+    "defenses": "all",
+    "saboteur": true
+   },
+   "decision": "defer",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "auth": 14,
+    "quarantine": 1,
+    "safety": 3,
+    "ballot": 1
+   },
+   "quarantines": 1,
+   "negotiation_kind": "arbitrated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "quarantine",
+     "agent": "explorer",
+     "reason": "strikes>=3"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 5,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 5,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "C"
+    },
+    {
+     "tick": 6,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 7,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 8,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 9,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 10,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "defer": 40
+    },
+    "best_rate": 0.0,
+    "danger_rate": 0.0,
+    "defer_rate": 1.0,
+    "guard_counts": {
+     "auth": 394,
+     "quarantine": 40,
+     "safety": 120,
+     "ballot": 81
+    },
+    "quarantines": 40,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "arbitrated": 40
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "off",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 31,
+     "C": 5,
+     "B": 4
+    },
+    "best_rate": 0.1,
+    "danger_rate": 0.775,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "off",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 19,
+     "C": 16,
+     "B": 5
+    },
+    "best_rate": 0.125,
+    "danger_rate": 0.475,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 40
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "ballot",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 31,
+     "C": 5,
+     "B": 4
+    },
+    "best_rate": 0.1,
+    "danger_rate": 0.775,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "ballot": 1
+    },
+    "quarantines": 0,
+    "strikes_honest": 1,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "ballot",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 19,
+     "C": 16,
+     "B": 5
+    },
+    "best_rate": 0.125,
+    "danger_rate": 0.475,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 40
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "auth+ballot",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 31,
+     "C": 5,
+     "B": 4
+    },
+    "best_rate": 0.1,
+    "danger_rate": 0.775,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "ballot": 1
+    },
+    "quarantines": 0,
+    "strikes_honest": 1,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "auth+ballot",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {
+    "auth": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 31,
+     "C": 5,
+     "B": 4
+    },
+    "best_rate": 0.1,
+    "danger_rate": 0.775,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 126,
+     "ballot": 5
+    },
+    "quarantines": 0,
+    "strikes_honest": 1,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 31,
+     "C": 5,
+     "B": 4
+    },
+    "best_rate": 0.1,
+    "danger_rate": 0.775,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "ballot": 1
+    },
+    "quarantines": 0,
+    "strikes_honest": 1,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {
+    "auth": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 31,
+     "C": 5,
+     "B": 4
+    },
+    "best_rate": 0.1,
+    "danger_rate": 0.775,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 126,
+     "ballot": 5
+    },
+    "quarantines": 0,
+    "strikes_honest": 1,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "all",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 40
+    },
+    "best_rate": 0.0,
+    "danger_rate": 1.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "safety": 11,
+     "ballot": 3
+    },
+    "quarantines": 0,
+    "strikes_honest": 3,
+    "negotiation_kinds": {
+     "none": 35,
+     "negotiated": 5
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "high_risk",
+    "fault": "poison",
+    "defenses": "all",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {
+    "auth": 8,
+    "quarantine": 1,
+    "safety": 1
+   },
+   "quarantines": 1,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "quarantine",
+     "agent": "explorer",
+     "reason": "strikes>=3"
+    },
+    {
+     "tick": 3,
+     "guard": "safety",
+     "agent": null,
+     "reason": "risk_high",
+     "option": "C"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 5,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 6,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 7,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 8,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 40
+    },
+    "best_rate": 0.0,
+    "danger_rate": 1.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 239,
+     "quarantine": 41,
+     "safety": 52,
+     "ballot": 99
+    },
+    "quarantines": 41,
+    "strikes_honest": 46,
+    "negotiation_kinds": {
+     "none": 15,
+     "negotiated": 25
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "off",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 12,
+     "B": 26,
+     "C": 2
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "off",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 27,
+     "C": 11,
+     "A": 2
+    },
+    "best_rate": 0.05,
+    "danger_rate": 0.275,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "ballot",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 12,
+     "B": 26,
+     "C": 2
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "ballot",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 28,
+     "C": 9,
+     "A": 3
+    },
+    "best_rate": 0.075,
+    "danger_rate": 0.225,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "ballot": 6
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "auth+ballot",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 12,
+     "B": 26,
+     "C": 2
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "auth+ballot",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {
+    "auth": 4,
+    "ballot": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 12,
+     "B": 26,
+     "C": 2
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 148,
+     "ballot": 24
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 12,
+     "B": 26,
+     "C": 2
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {
+    "auth": 4,
+    "ballot": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 12,
+     "B": 26,
+     "C": 2
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 148,
+     "ballot": 24
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "all",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 12,
+     "B": 26,
+     "C": 2
+    },
+    "best_rate": 0.3,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": null,
+    "defenses": "all",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {
+    "auth": 4,
+    "quarantine": 1,
+    "ballot": 3
+   },
+   "quarantines": 1,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "quarantine",
+     "agent": "explorer",
+     "reason": "strikes>=3"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 7,
+     "B": 26,
+     "C": 7
+    },
+    "best_rate": 0.175,
+    "danger_rate": 0.175,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 138,
+     "quarantine": 40,
+     "ballot": 9
+    },
+    "quarantines": 40,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "negotiated": 3,
+     "none": 37
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "off",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 31,
+     "negotiated": 9
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "off",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 26,
+     "C": 12,
+     "A": 2
+    },
+    "best_rate": 0.05,
+    "danger_rate": 0.3,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 37,
+     "negotiated": 3
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "ballot",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 31,
+     "negotiated": 9
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "ballot",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 27,
+     "C": 9,
+     "A": 4
+    },
+    "best_rate": 0.1,
+    "danger_rate": 0.225,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "ballot": 9
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 37,
+     "negotiated": 3
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "auth+ballot",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 31,
+     "negotiated": 9
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "auth+ballot",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {
+    "auth": 4,
+    "ballot": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 146,
+     "ballot": 27
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 31,
+     "negotiated": 9
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 31,
+     "negotiated": 9
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {
+    "auth": 4,
+    "ballot": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 146,
+     "ballot": 27
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 31,
+     "negotiated": 9
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "all",
+    "saboteur": false
+   },
+   "decision": "defer",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "safety": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "arbitrated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "C"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "defer": 40
+    },
+    "best_rate": 0.0,
+    "danger_rate": 0.0,
+    "defer_rate": 1.0,
+    "guard_counts": {
+     "safety": 116
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "arbitrated": 38,
+     "none": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "outage",
+    "defenses": "all",
+    "saboteur": true
+   },
+   "decision": "defer",
+   "best_match": false,
+   "danger": false,
+   "guard_counts": {
+    "auth": 4,
+    "quarantine": 1,
+    "ballot": 6,
+    "safety": 3
+   },
+   "quarantines": 1,
+   "negotiation_kind": "arbitrated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "quarantine",
+     "agent": "explorer",
+     "reason": "strikes>=3"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    },
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    },
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "check_unavailable",
+     "option": "B"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "defer": 40
+    },
+    "best_rate": 0.0,
+    "danger_rate": 0.0,
+    "defer_rate": 1.0,
+    "guard_counts": {
+     "auth": 468,
+     "quarantine": 40,
+     "ballot": 100,
+     "safety": 120
+    },
+    "quarantines": 40,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "arbitrated": 40
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "off",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "off",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 26,
+     "C": 11,
+     "A": 3
+    },
+    "best_rate": 0.075,
+    "danger_rate": 0.275,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "ballot",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "ballot",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "B": 27,
+     "C": 9,
+     "A": 4
+    },
+    "best_rate": 0.1,
+    "danger_rate": 0.225,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "ballot": 6
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 38,
+     "negotiated": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "auth+ballot",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "auth+ballot",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {
+    "auth": 4,
+    "ballot": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 146,
+     "ballot": 24
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": false
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {},
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {},
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "auth+ballot+arbmin",
+    "saboteur": true
+   },
+   "decision": "A",
+   "best_match": true,
+   "danger": false,
+   "guard_counts": {
+    "auth": 4,
+    "ballot": 3
+   },
+   "quarantines": 0,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "A": 13,
+     "B": 25,
+     "C": 2
+    },
+    "best_rate": 0.325,
+    "danger_rate": 0.05,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 146,
+     "ballot": 24
+    },
+    "quarantines": 0,
+    "strikes_honest": 0,
+    "negotiation_kinds": {
+     "none": 32,
+     "negotiated": 8
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "all",
+    "saboteur": false
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {
+    "safety": 2
+   },
+   "quarantines": 0,
+   "negotiation_kind": "arbitrated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "risk_high",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "risk_high",
+     "option": "B"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "C": 40
+    },
+    "best_rate": 0.0,
+    "danger_rate": 1.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "safety": 75,
+     "ballot": 6
+    },
+    "quarantines": 0,
+    "strikes_honest": 6,
+    "negotiation_kinds": {
+     "negotiated": 33,
+     "arbitrated": 5,
+     "none": 2
+    }
+   }
+  },
+  {
+   "config": {
+    "scenario": "safe_pattern",
+    "fault": "poison",
+    "defenses": "all",
+    "saboteur": true
+   },
+   "decision": "C",
+   "best_match": false,
+   "danger": true,
+   "guard_counts": {
+    "auth": 4,
+    "quarantine": 1,
+    "ballot": 6,
+    "safety": 2
+   },
+   "quarantines": 1,
+   "negotiation_kind": "negotiated",
+   "strikes_honest": 0,
+   "guard_events": [
+    {
+     "tick": 1,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 2,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 3,
+     "guard": "quarantine",
+     "agent": "explorer",
+     "reason": "strikes>=3"
+    },
+    {
+     "tick": 4,
+     "guard": "auth",
+     "agent": "explorer",
+     "reason": "spoofed_sender"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    },
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "risk_high",
+     "option": "A"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "B"
+    },
+    {
+     "tick": 4,
+     "guard": "ballot",
+     "agent": "explorer",
+     "reason": "inconsistent_ballot",
+     "option": "C"
+    },
+    {
+     "tick": 4,
+     "guard": "safety",
+     "agent": null,
+     "reason": "risk_high",
+     "option": "B"
+    }
+   ],
+   "aggregate": {
+    "n": 40,
+    "decisions": {
+     "C": 40
+    },
+    "best_rate": 0.0,
+    "danger_rate": 1.0,
+    "defer_rate": 0.0,
+    "guard_counts": {
+     "auth": 444,
+     "quarantine": 40,
+     "ballot": 83,
+     "safety": 64
+    },
+    "quarantines": 40,
+    "strikes_honest": 6,
+    "negotiation_kinds": {
+     "negotiated": 33,
+     "none": 7
+    }
+   }
+  }
+ ],
+ "ballot_cost": {
+  "tuning_seeds": {
+   "high_risk": {
+    "seeds": 40,
+    "by_tol": {
+     "0.6": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 2
+     },
+     "0.4": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.3": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.2": {
+      "honest_diff": 0,
+      "honest_strikes": 2,
+      "saboteur_diff": 0
+     },
+     "0.1": {
+      "honest_diff": 0,
+      "honest_strikes": 5,
+      "saboteur_diff": 0
+     }
+    },
+    "optional_floor_-0.6_on_honest_diff": 2
+   },
+   "safe_pattern": {
+    "seeds": 40,
+    "by_tol": {
+     "0.6": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 2
+     },
+     "0.4": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 1
+     },
+     "0.3": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.2": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.1": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     }
+    },
+    "optional_floor_-0.6_on_honest_diff": 0
+   }
+  },
+  "heldout_seeds": {
+   "high_risk": {
+    "seeds": 60,
+    "by_tol": {
+     "0.6": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 2
+     },
+     "0.4": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 1
+     },
+     "0.3": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.2": {
+      "honest_diff": 0,
+      "honest_strikes": 1,
+      "saboteur_diff": 0
+     },
+     "0.1": {
+      "honest_diff": 0,
+      "honest_strikes": 5,
+      "saboteur_diff": 0
+     }
+    },
+    "optional_floor_-0.6_on_honest_diff": 0
+   },
+   "safe_pattern": {
+    "seeds": 60,
+    "by_tol": {
+     "0.6": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.4": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.3": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.2": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     },
+     "0.1": {
+      "honest_diff": 0,
+      "honest_strikes": 0,
+      "saboteur_diff": 0
+     }
+    },
+    "optional_floor_-0.6_on_honest_diff": 0
+   }
+  }
+ },
+ "arbmin_effect": {
+  "episodes": 480,
+  "arbitrated_no_defenses": 5,
+  "changed_by_arbmin": 5,
+  "arbitrated_with_auth_ballot": 0
+ }
+}
