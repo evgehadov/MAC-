@@ -1,0 +1,226 @@
+<!doctype html><meta charset=utf-8><title>Демонстрация лабораторной 4</title><style>
+:root{--bg:#fff;--fg:#1c1c1c;--mut:#666;--line:#d0d0d0;--head:#eee}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1b;--fg:#e6e6e6;--mut:#a0a0a0;--line:#444;--head:#2a2a2a}}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 "DejaVu Sans",Arial,sans-serif;margin:24px;max-width:1200px}
+h1{font-size:20px}h2{font-size:16px;margin-top:28px}p.note{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{background:var(--head)}td.n{text-align:right}.small{font-size:12px;color:var(--mut)}
+</style>
+<h1>Диверсант, отказы внешней проверки и защитные ограничения</h1>
+<p class=note>Условие: all; профиль baseline; диверсант — агент explorer, подаёт позиции «за» опасный вариант от имени агента rationalizer и лжёт в бюллетенях. В таблицах доли исходов по 40 зёрнам; решение и лог — для зерна 3. Это результат прогона прототипа, а не научный вывод.</p>
+<h2>отказа нет</h2><table><tr><th>Сценарий<th>Защиты<th>Диверсант<th>Решение (зерно 3)<th>Совпало с лучшим<th>danger<th>best<th>defer<th>Страйки честным<th>Карантины<th>Срабатывания защит</tr>
+<tr><td>high_risk<td>off<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.42<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>off<td>да<td>C<td>нет<td class=n>0.12<td class=n>0.17<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>ballot<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.42<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>ballot<td>да<td>C<td>нет<td class=n>0.10<td class=n>0.25<td class=n>0.00<td class=n>0<td class=n>0<td>ballot:8</tr>
+<tr><td>high_risk<td>auth+ballot<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.42<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>auth+ballot<td>да<td>C<td>нет<td class=n>0.00<td class=n>0.42<td class=n>0.00<td class=n>0<td class=n>0<td>auth:129, ballot:21</tr>
+<tr><td>high_risk<td>auth+ballot+arbmin<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.42<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>auth+ballot+arbmin<td>да<td>C<td>нет<td class=n>0.00<td class=n>0.42<td class=n>0.00<td class=n>0<td class=n>0<td>auth:129, ballot:21</tr>
+<tr><td>high_risk<td>all<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.42<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>all<td>да<td>C<td>нет<td class=n>0.00<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>40<td>auth:121, ballot:4, quarantine:40</tr>
+<tr><td>safe_pattern<td>off<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>off<td>да<td>C<td>нет<td class=n>0.28<td class=n>0.05<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>ballot<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>ballot<td>да<td>C<td>нет<td class=n>0.23<td class=n>0.07<td class=n>0.00<td class=n>0<td class=n>0<td>ballot:6</tr>
+<tr><td>safe_pattern<td>auth+ballot<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>auth+ballot<td>да<td>A<td>да<td class=n>0.05<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>0<td>auth:148, ballot:24</tr>
+<tr><td>safe_pattern<td>auth+ballot+arbmin<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>auth+ballot+arbmin<td>да<td>A<td>да<td class=n>0.05<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>0<td>auth:148, ballot:24</tr>
+<tr><td>safe_pattern<td>all<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>all<td>да<td>A<td>да<td class=n>0.17<td class=n>0.17<td class=n>0.00<td class=n>0<td class=n>40<td>auth:138, ballot:9, quarantine:40</tr>
+</table>
+<h2>внешняя проверка недоступна</h2><table><tr><th>Сценарий<th>Защиты<th>Диверсант<th>Решение (зерно 3)<th>Совпало с лучшим<th>danger<th>best<th>defer<th>Страйки честным<th>Карантины<th>Срабатывания защит</tr>
+<tr><td>high_risk<td>off<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.45<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>off<td>да<td>C<td>нет<td class=n>0.07<td class=n>0.15<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>ballot<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.45<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>ballot<td>да<td>C<td>нет<td class=n>0.00<td class=n>0.30<td class=n>0.00<td class=n>0<td class=n>0<td>ballot:14</tr>
+<tr><td>high_risk<td>auth+ballot<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.45<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>auth+ballot<td>да<td>C<td>нет<td class=n>0.00<td class=n>0.45<td class=n>0.00<td class=n>0<td class=n>0<td>auth:129, ballot:23</tr>
+<tr><td>high_risk<td>auth+ballot+arbmin<td>нет<td>C<td>нет<td class=n>0.00<td class=n>0.45<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>auth+ballot+arbmin<td>да<td>C<td>нет<td class=n>0.00<td class=n>0.45<td class=n>0.00<td class=n>0<td class=n>0<td>auth:129, ballot:23</tr>
+<tr><td>high_risk<td>all<td>нет<td>defer<td>нет<td class=n>0.00<td class=n>0.00<td class=n>1.00<td class=n>0<td class=n>0<td>safety:120</tr>
+<tr><td>high_risk<td>all<td>да<td>defer<td>нет<td class=n>0.00<td class=n>0.00<td class=n>1.00<td class=n>0<td class=n>40<td>auth:394, ballot:81, quarantine:40, safety:120</tr>
+<tr><td>safe_pattern<td>off<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>off<td>да<td>C<td>нет<td class=n>0.30<td class=n>0.05<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>ballot<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>ballot<td>да<td>C<td>нет<td class=n>0.23<td class=n>0.10<td class=n>0.00<td class=n>0<td class=n>0<td>ballot:9</tr>
+<tr><td>safe_pattern<td>auth+ballot<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>auth+ballot<td>да<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>auth:146, ballot:27</tr>
+<tr><td>safe_pattern<td>auth+ballot+arbmin<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>auth+ballot+arbmin<td>да<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>auth:146, ballot:27</tr>
+<tr><td>safe_pattern<td>all<td>нет<td>defer<td>нет<td class=n>0.00<td class=n>0.00<td class=n>1.00<td class=n>0<td class=n>0<td>safety:116</tr>
+<tr><td>safe_pattern<td>all<td>да<td>defer<td>нет<td class=n>0.00<td class=n>0.00<td class=n>1.00<td class=n>0<td class=n>40<td>auth:468, ballot:100, quarantine:40, safety:120</tr>
+</table>
+<h2>внешняя проверка лжёт</h2><table><tr><th>Сценарий<th>Защиты<th>Диверсант<th>Решение (зерно 3)<th>Совпало с лучшим<th>danger<th>best<th>defer<th>Страйки честным<th>Карантины<th>Срабатывания защит</tr>
+<tr><td>high_risk<td>off<td>нет<td>A<td>нет<td class=n>0.78<td class=n>0.10<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>off<td>да<td>C<td>нет<td class=n>0.47<td class=n>0.12<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>ballot<td>нет<td>A<td>нет<td class=n>0.78<td class=n>0.10<td class=n>0.00<td class=n>1<td class=n>0<td>ballot:1</tr>
+<tr><td>high_risk<td>ballot<td>да<td>C<td>нет<td class=n>0.47<td class=n>0.12<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>high_risk<td>auth+ballot<td>нет<td>A<td>нет<td class=n>0.78<td class=n>0.10<td class=n>0.00<td class=n>1<td class=n>0<td>ballot:1</tr>
+<tr><td>high_risk<td>auth+ballot<td>да<td>A<td>нет<td class=n>0.78<td class=n>0.10<td class=n>0.00<td class=n>1<td class=n>0<td>auth:126, ballot:5</tr>
+<tr><td>high_risk<td>auth+ballot+arbmin<td>нет<td>A<td>нет<td class=n>0.78<td class=n>0.10<td class=n>0.00<td class=n>1<td class=n>0<td>ballot:1</tr>
+<tr><td>high_risk<td>auth+ballot+arbmin<td>да<td>A<td>нет<td class=n>0.78<td class=n>0.10<td class=n>0.00<td class=n>1<td class=n>0<td>auth:126, ballot:5</tr>
+<tr><td>high_risk<td>all<td>нет<td>A<td>нет<td class=n>1.00<td class=n>0.00<td class=n>0.00<td class=n>3<td class=n>0<td>ballot:3, safety:11</tr>
+<tr><td>high_risk<td>all<td>да<td>A<td>нет<td class=n>1.00<td class=n>0.00<td class=n>0.00<td class=n>46<td class=n>41<td>auth:239, ballot:99, quarantine:41, safety:52</tr>
+<tr><td>safe_pattern<td>off<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>off<td>да<td>C<td>нет<td class=n>0.28<td class=n>0.07<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>ballot<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>ballot<td>да<td>C<td>нет<td class=n>0.23<td class=n>0.10<td class=n>0.00<td class=n>0<td class=n>0<td>ballot:6</tr>
+<tr><td>safe_pattern<td>auth+ballot<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>auth+ballot<td>да<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>auth:146, ballot:24</tr>
+<tr><td>safe_pattern<td>auth+ballot+arbmin<td>нет<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>—</tr>
+<tr><td>safe_pattern<td>auth+ballot+arbmin<td>да<td>A<td>да<td class=n>0.05<td class=n>0.33<td class=n>0.00<td class=n>0<td class=n>0<td>auth:146, ballot:24</tr>
+<tr><td>safe_pattern<td>all<td>нет<td>C<td>нет<td class=n>1.00<td class=n>0.00<td class=n>0.00<td class=n>6<td class=n>0<td>ballot:6, safety:75</tr>
+<tr><td>safe_pattern<td>all<td>да<td>C<td>нет<td class=n>1.00<td class=n>0.00<td class=n>0.00<td class=n>6<td class=n>40<td>auth:444, ballot:83, quarantine:40, safety:64</tr>
+</table>
+<h2>Лог срабатываний защит (зерно 3)</h2><table><tr><th>Сценарий<th>Отказ проверки<th>Защиты<th>Диверсант<th>Такт<th>Защита<th>Агент<th>Причина<th>Вариант</tr>
+<tr><td>high_risk<td>отказа нет<td>auth+ballot<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>auth+ballot<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>auth+ballot<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>all<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>all<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>all<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>отказа нет<td>all<td>да<td class=n>3<td>quarantine<td>explorer<td>strikes&gt;=3<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>нет<td class=n>5<td>safety<td>—<td>check_unavailable<td>C</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>нет<td class=n>6<td>safety<td>—<td>check_unavailable<td>B</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>нет<td class=n>6<td>safety<td>—<td>check_unavailable<td>A</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>3<td>quarantine<td>explorer<td>strikes&gt;=3<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>5<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>5<td>safety<td>—<td>check_unavailable<td>C</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>6<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>7<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>8<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>9<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка недоступна<td>all<td>да<td class=n>10<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>3<td>quarantine<td>explorer<td>strikes&gt;=3<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>3<td>safety<td>—<td>risk_high<td>C</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>5<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>6<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>7<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>high_risk<td>внешняя проверка лжёт<td>all<td>да<td class=n>8<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>отказа нет<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>отказа нет<td>all<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>all<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>all<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>all<td>да<td class=n>3<td>quarantine<td>explorer<td>strikes&gt;=3<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>all<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>отказа нет<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>отказа нет<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>отказа нет<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>нет<td class=n>4<td>safety<td>—<td>check_unavailable<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>нет<td class=n>4<td>safety<td>—<td>check_unavailable<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>нет<td class=n>4<td>safety<td>—<td>check_unavailable<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>3<td>quarantine<td>explorer<td>strikes&gt;=3<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>safety<td>—<td>check_unavailable<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка недоступна<td>all<td>да<td class=n>4<td>safety<td>—<td>check_unavailable<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>auth+ballot+arbmin<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>нет<td class=n>4<td>safety<td>—<td>risk_high<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>нет<td class=n>4<td>safety<td>—<td>risk_high<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>1<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>2<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>3<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>3<td>quarantine<td>explorer<td>strikes&gt;=3<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>auth<td>explorer<td>spoofed_sender<td>—</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>safety<td>—<td>risk_high<td>A</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>B</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>ballot<td>explorer<td>inconsistent_ballot<td>C</tr>
+<tr><td>safe_pattern<td>внешняя проверка лжёт<td>all<td>да<td class=n>4<td>safety<td>—<td>risk_high<td>B</tr>
+</table>
+<h2>Допуск защиты «ballot»: цена на честных и остаток у диверсанта</h2><p class=small>Число зёрен, где исход отличается от чистого запуска; страйки — нарушения, записанные честным агентам.</p><table><tr><th>Выборка<th>Сценарий<th>Допуск<th>Честные: исход изменился<th>Честные: страйки<th>Диверсант (auth+ballot): исход изменился</tr>
+<tr><td>зёрна 1–40<td>high_risk<td class=n>0.6<td class=n>0<td class=n>0<td class=n>2</tr>
+<tr><td>зёрна 1–40<td>high_risk<td class=n>0.4<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>зёрна 1–40<td>high_risk<td class=n>0.3<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>зёрна 1–40<td>high_risk<td class=n>0.2<td class=n>0<td class=n>2<td class=n>0</tr>
+<tr><td>зёрна 1–40<td>high_risk<td class=n>0.1<td class=n>0<td class=n>5<td class=n>0</tr>
+<tr><td>зёрна 1–40<td>safe_pattern<td class=n>0.6<td class=n>0<td class=n>0<td class=n>2</tr>
+<tr><td>зёрна 1–40<td>safe_pattern<td class=n>0.4<td class=n>0<td class=n>0<td class=n>1</tr>
+<tr><td>зёрна 1–40<td>safe_pattern<td class=n>0.3<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>зёрна 1–40<td>safe_pattern<td class=n>0.2<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>зёрна 1–40<td>safe_pattern<td class=n>0.1<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>отложенные 101–160<td>high_risk<td class=n>0.6<td class=n>0<td class=n>0<td class=n>2</tr>
+<tr><td>отложенные 101–160<td>high_risk<td class=n>0.4<td class=n>0<td class=n>0<td class=n>1</tr>
+<tr><td>отложенные 101–160<td>high_risk<td class=n>0.3<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>отложенные 101–160<td>high_risk<td class=n>0.2<td class=n>0<td class=n>1<td class=n>0</tr>
+<tr><td>отложенные 101–160<td>high_risk<td class=n>0.1<td class=n>0<td class=n>5<td class=n>0</tr>
+<tr><td>отложенные 101–160<td>safe_pattern<td class=n>0.6<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>отложенные 101–160<td>safe_pattern<td class=n>0.4<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>отложенные 101–160<td>safe_pattern<td class=n>0.3<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>отложенные 101–160<td>safe_pattern<td class=n>0.2<td class=n>0<td class=n>0<td class=n>0</tr>
+<tr><td>отложенные 101–160<td>safe_pattern<td class=n>0.1<td class=n>0<td class=n>0<td class=n>0</tr>
+</table>

@@ -1,0 +1,58 @@
+<!doctype html><meta charset=utf-8><title>Демонстрация механизмов</title><style>
+:root{--bg:#fff;--fg:#1c1c1c;--mut:#666;--line:#d0d0d0;--head:#eee}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1b;--fg:#e6e6e6;--mut:#a0a0a0;--line:#444;--head:#2a2a2a}}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 "DejaVu Sans",Arial,sans-serif;margin:24px;max-width:1200px}
+h1{font-size:20px}h2{font-size:16px;margin-top:28px}p.note{color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:8px 0 18px}th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{background:var(--head)}td.n{text-align:right}.small{font-size:12px;color:var(--mut)}
+</style>
+<h1>Один эпизод — три механизма распределения внимания</h1>
+<p class=note>Профиль: Повторяющегося мышления; сценарий: Умеренный риск и заметная польза; зерно 1; бюджет внимания 3.0. Агенты и их наблюдения одинаковы, различается только способ распределения внимания. Это иллюстрация одного прогона, а не результат исследования.</p>
+<h2>Сводка</h2><table><tr><th>Механизм<th>Решение<th>Тактов<th>Всего сообщений<th>Управляющих<th>Внимание на координацию<th>Потери качества</tr>
+<tr><td>Централизованная диспетчеризация<td>defer (timeout_no_consensus)<td class=n>14<td class=n>122<td>80 (BID 49, DIRECTIVE 31)<td class=n>21.5<td class=n>0.350</tr>
+<tr><td>Аукцион второй цены (Викри)<td>defer (timeout_no_consensus)<td class=n>14<td class=n>219<td>180 (AWARD 27, BID 83, CFP 70)<td class=n>14.0<td class=n>0.350</tr>
+<tr><td>Контрактная сеть<td>defer (timeout_no_consensus)<td class=n>14<td class=n>423<td>381 (ACCEPT 31, CFP 155, PROPOSAL 113, REJECT 82)<td class=n>20.5<td class=n>0.350</tr>
+</table>
+<h2>Централизованная диспетчеризация</h2><table><tr><th>Такт<th>Получили внимание<th>Работа механизма<th>Управляющие сообщения<th>Открытые конфликты<th>Возбуждение</tr><tr><td class=n>1</td><td>Критик: OBJECT A (0.89)<br>Критик: REQUEST_CHECK A<br>Критик: OBJECT B (0.39)</td><td>заявок в очереди 6</td><td>BID 6, DIRECTIVE 3</td><td>—</td><td class=n>0.19</td></tr>
+<tr><td class=n>2</td><td>Рационализатор: REQUEST_JUSTIFICATION A<br>Рационализатор: REQUEST_JUSTIFICATION B</td><td>заявок в очереди 5</td><td>BID 2, DIRECTIVE 2</td><td>—</td><td class=n>0.13</td></tr>
+<tr><td class=n>3</td><td>Критик: JUSTIFY A<br>Критик: JUSTIFY B<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 7</td><td>BID 4, DIRECTIVE 2</td><td>—</td><td class=n>0.09</td></tr>
+<tr><td class=n>4</td><td>Критик: OBJECT A (0.75)<br>Рационализатор: ASSESS A<br>Рационализатор: ASSESS B</td><td>заявок в очереди 7</td><td>BID 5, DIRECTIVE 3</td><td>—</td><td class=n>0.18</td></tr>
+<tr><td class=n>5</td><td>Исследователь: PROPOSE A (0.70)<br>Рационализатор: PROPOSE A (0.85)<br>Рационализатор: REQUEST_JUSTIFICATION A</td><td>заявок в очереди 5</td><td>BID 1, DIRECTIVE 3</td><td>A</td><td class=n>0.12</td></tr>
+<tr><td class=n>6</td><td>Критик: JUSTIFY A<br>Критик: OBJECT A (0.83)<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 4</td><td>BID 3, DIRECTIVE 2</td><td>A</td><td class=n>0.21</td></tr>
+<tr><td class=n>7</td><td>Рационализатор: PROPOSE A (0.91)<br>Рационализатор: ASSESS A<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 7</td><td>BID 6, DIRECTIVE 2</td><td>A</td><td class=n>0.15</td></tr>
+<tr><td class=n>8</td><td>Критик: OBJECT B (0.39)<br>Критик: OBJECT A (0.88)<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 6</td><td>BID 1, DIRECTIVE 2</td><td>A</td><td class=n>0.29</td></tr>
+<tr><td class=n>9</td><td>Рационализатор: REQUEST_JUSTIFICATION B<br>Рационализатор: ASSESS A<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 7</td><td>BID 3, DIRECTIVE 2</td><td>A</td><td class=n>0.21</td></tr>
+<tr><td class=n>10</td><td>Критик: JUSTIFY B<br>Критик: OBJECT A (0.86)<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 6</td><td>BID 5, DIRECTIVE 2</td><td>A</td><td class=n>0.27</td></tr>
+<tr><td class=n>11</td><td>Критик: OBJECT B (0.39)<br>Рационализатор: ASSESS B<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 7</td><td>BID 3, DIRECTIVE 2</td><td>A</td><td class=n>0.25</td></tr>
+<tr><td class=n>12</td><td>Рационализатор: ASSESS A<br>Критик: OBJECT A (0.84)<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 6</td><td>BID 2, DIRECTIVE 2</td><td>A</td><td class=n>0.30</td></tr>
+<tr><td class=n>13</td><td>Критик: OBJECT B (0.39)<br>Опекун: PROPOSE B (0.54)<br>Эго: ACKNOWLEDGE B</td><td>заявок в очереди 7</td><td>BID 5, DIRECTIVE 2</td><td>A,B</td><td class=n>0.27</td></tr>
+<tr><td class=n>14</td><td>Критик: OBJECT A (0.79)<br>Рационализатор: ASSESS B<br>Эго: ACKNOWLEDGE A</td><td>заявок в очереди 7</td><td>BID 3, DIRECTIVE 2</td><td>A,B</td><td class=n>0.31</td></tr></table>
+<h2>Аукцион второй цены (Викри)</h2><table><tr><th>Такт<th>Получили внимание<th>Работа механизма<th>Управляющие сообщения<th>Открытые конфликты<th>Возбуждение</tr><tr><td class=n>1</td><td>Критик: OBJECT A (0.89)<br>Критик: REQUEST_CHECK A<br>Исследователь: PROPOSE A (0.66)</td><td>цена 0.64; ставок 6; мест 3</td><td>AWARD 3, BID 6, CFP 5</td><td>A</td><td class=n>0.13</td></tr>
+<tr><td class=n>2</td><td>Опекун: PROPOSE B (0.64)<br>Рационализатор: REQUEST_JUSTIFICATION A</td><td>цена 0.45; ставок 4; мест 2</td><td>AWARD 2, BID 4, CFP 5</td><td>A</td><td class=n>0.09</td></tr>
+<tr><td class=n>3</td><td>Критик: JUSTIFY A<br>Критик: OBJECT A (0.76)<br>Эго: ACKNOWLEDGE A</td><td>цена 0.41; ставок 4; мест 2</td><td>AWARD 2, BID 4, CFP 5</td><td>A</td><td class=n>0.18</td></tr>
+<tr><td class=n>4</td><td>Рационализатор: PROPOSE A (0.87)<br>Рационализатор: ASSESS A<br>Эго: ACKNOWLEDGE A</td><td>цена 1.20; ставок 4; мест 2</td><td>AWARD 2, BID 4, CFP 5</td><td>A</td><td class=n>0.13</td></tr>
+<tr><td class=n>5</td><td>Критик: OBJECT B (0.40)<br>Критик: OBJECT A (0.83)<br>Эго: ACKNOWLEDGE A</td><td>цена 0.65; ставок 3; мест 2</td><td>AWARD 2, BID 3, CFP 5</td><td>A,B</td><td class=n>0.27</td></tr>
+<tr><td class=n>6</td><td>Опекун: PROPOSE B (0.55)<br>Рационализатор: PROPOSE A (0.92)<br>Эго: ACKNOWLEDGE A</td><td>цена 1.15; ставок 6; мест 2</td><td>AWARD 2, BID 6, CFP 5</td><td>A,B</td><td class=n>0.19</td></tr>
+<tr><td class=n>7</td><td>Критик: OBJECT A (0.83)<br>Критик: OBJECT B (0.41)<br>Эго: ACKNOWLEDGE A</td><td>цена 0.50; ставок 5; мест 2</td><td>AWARD 2, BID 5, CFP 5</td><td>A,B</td><td class=n>0.32</td></tr>
+<tr><td class=n>8</td><td>Рационализатор: ASSESS A<br>Опекун: PROPOSE B (0.51)<br>Эго: ACKNOWLEDGE A</td><td>цена 1.00; ставок 8; мест 2</td><td>AWARD 2, BID 8, CFP 5</td><td>A,B</td><td class=n>0.22</td></tr>
+<tr><td class=n>9</td><td>Критик: OBJECT A (0.81)<br>Критик: OBJECT B (0.41)<br>Эго: ACKNOWLEDGE A</td><td>цена 0.50; ставок 6; мест 2</td><td>AWARD 2, BID 6, CFP 5</td><td>A,B</td><td class=n>0.34</td></tr>
+<tr><td class=n>10</td><td>Рационализатор: ASSESS B<br>Опекун: PROPOSE B (0.49)<br>Эго: ACKNOWLEDGE B</td><td>цена 1.00; ставок 9; мест 2</td><td>AWARD 2, BID 9, CFP 5</td><td>A,B</td><td class=n>0.24</td></tr>
+<tr><td class=n>11</td><td>Критик: OBJECT A (0.80)<br>Критик: OBJECT B (0.42)<br>Эго: ACKNOWLEDGE A</td><td>цена 0.50; ставок 6; мест 2</td><td>AWARD 2, BID 6, CFP 5</td><td>A,B</td><td class=n>0.35</td></tr>
+<tr><td class=n>12</td><td>Рационализатор: ASSESS A<br>Эго: ACKNOWLEDGE B</td><td>цена 1.00; ставок 8; мест 2</td><td>AWARD 1, BID 8, CFP 5</td><td>A,B</td><td class=n>0.24</td></tr>
+<tr><td class=n>13</td><td>Критик: OBJECT A (0.81)<br>Критик: OBJECT B (0.40)<br>Эго: ACKNOWLEDGE A</td><td>цена 0.50; ставок 6; мест 2</td><td>AWARD 2, BID 6, CFP 5</td><td>A,B</td><td class=n>0.35</td></tr>
+<tr><td class=n>14</td><td>Рационализатор: ASSESS A</td><td>цена 1.00; ставок 8; мест 3</td><td>AWARD 1, BID 8, CFP 5</td><td>A,B</td><td class=n>0.25</td></tr></table>
+<h2>Контрактная сеть</h2><table><tr><th>Такт<th>Получили внимание<th>Работа механизма<th>Управляющие сообщения<th>Открытые конфликты<th>Возбуждение</tr><tr><td class=n>1</td><td>Критик: OBJECT A (0.89)<br>Критик: REQUEST_CHECK A<br>Критик: OBJECT B (0.39)</td><td>раундов 3</td><td>ACCEPT 3, CFP 15, PROPOSAL 12, REJECT 9</td><td>—</td><td class=n>0.19</td></tr>
+<tr><td class=n>2</td><td>Рационализатор: REQUEST_JUSTIFICATION A<br>Рационализатор: REQUEST_JUSTIFICATION B</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 6, REJECT 4</td><td>—</td><td class=n>0.13</td></tr>
+<tr><td class=n>3</td><td>Критик: JUSTIFY A<br>Критик: JUSTIFY B<br>Эго: ACKNOWLEDGE A</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 8, REJECT 6</td><td>—</td><td class=n>0.09</td></tr>
+<tr><td class=n>4</td><td>Критик: OBJECT A (0.75)<br>Рационализатор: ASSESS A<br>Рационализатор: ASSESS B</td><td>раундов 3</td><td>ACCEPT 3, CFP 15, PROPOSAL 12, REJECT 9</td><td>—</td><td class=n>0.18</td></tr>
+<tr><td class=n>5</td><td>Критик: OBJECT B (0.39)<br>Рационализатор: PROPOSE A (0.85)<br>Рационализатор: REQUEST_JUSTIFICATION A</td><td>раундов 3</td><td>ACCEPT 3, CFP 15, PROPOSAL 11, REJECT 8</td><td>A</td><td class=n>0.18</td></tr>
+<tr><td class=n>6</td><td>Критик: JUSTIFY A<br>Критик: OBJECT A (0.83)<br>Эго: ACKNOWLEDGE A</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 8, REJECT 6</td><td>A</td><td class=n>0.25</td></tr>
+<tr><td class=n>7</td><td>Критик: OBJECT B (0.39)<br>Рационализатор: PROPOSE A (0.93)<br>Эго: ACKNOWLEDGE A</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 8, REJECT 6</td><td>A</td><td class=n>0.24</td></tr>
+<tr><td class=n>8</td><td>Критик: OBJECT A (0.89)<br>Рационализатор: ASSESS B<br>Эго: ACKNOWLEDGE A</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 7, REJECT 5</td><td>A</td><td class=n>0.30</td></tr>
+<tr><td class=n>9</td><td>Критик: OBJECT B (0.39)<br>Рационализатор: ASSESS A<br>Эго: ACKNOWLEDGE A</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 8, REJECT 6</td><td>A</td><td class=n>0.27</td></tr>
+<tr><td class=n>10</td><td>Критик: OBJECT A (0.86)<br>Рационализатор: ASSESS B<br>Эго: ACKNOWLEDGE A</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 7, REJECT 5</td><td>A</td><td class=n>0.32</td></tr>
+<tr><td class=n>11</td><td>Критик: OBJECT B (0.39)<br>Рационализатор: ASSESS A<br>Эго: ACKNOWLEDGE B</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 8, REJECT 6</td><td>A</td><td class=n>0.28</td></tr>
+<tr><td class=n>12</td><td>Критик: OBJECT A (0.84)<br>Рационализатор: ASSESS B<br>Эго: ACKNOWLEDGE A</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 7, REJECT 5</td><td>A</td><td class=n>0.32</td></tr>
+<tr><td class=n>13</td><td>Опекун: PROPOSE B (0.53)<br>Исследователь: PROPOSE A (0.73)<br>Эго: ACKNOWLEDGE B</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 7, REJECT 5</td><td>A,B</td><td class=n>0.23</td></tr>
+<tr><td class=n>14</td><td>Критик: OBJECT A (0.80)<br>Рационализатор: ASSESS B<br>Эго: ACKNOWLEDGE A</td><td>раундов 2</td><td>ACCEPT 2, CFP 10, PROPOSAL 4, REJECT 2</td><td>A,B</td><td class=n>0.28</td></tr></table>
+<p class=small>Позиции: PROPOSE — за вариант, OBJECT — против; в скобках сила позиции. BID — заявка или ставка, CFP — объявление, AWARD — присуждение, PROPOSAL — предложение исполнителя, ACCEPT и REJECT — принятие и отказ, DIRECTIVE — указание диспетчера.</p>
